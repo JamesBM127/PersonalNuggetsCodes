@@ -5,7 +5,7 @@ namespace DB_Test
 {
     public static class GlobalTools
     {
-        public static string ConnectionString = "Server=.;Database=JBMTestDBProj;User Id=james;Password=sa123456;Encrypt=True;TrustServerCertificate=True;";
+        public static string ConnectionString = "Server=.;Database=TEST_Database;User Id=james;Password=sa123456;Encrypt=True;TrustServerCertificate=True;";
 
         public static TestContext Context;
         public static IUoW UoW;

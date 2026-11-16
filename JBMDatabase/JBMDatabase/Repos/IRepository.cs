@@ -23,5 +23,6 @@ namespace JBMDatabase.Repos
         void Detach<TEntity>(TEntity entity) where TEntity : BaseEntity;
         IEnumerable<EntityEntry> Track();
         EntityState GetEntityState<TEntity>(TEntity entity) where TEntity : BaseEntity;
+        Task<bool> ExistAsync<TEntity>(Expression<Func<TEntity, bool>> expression) where TEntity : BaseEntity;
     }
 }

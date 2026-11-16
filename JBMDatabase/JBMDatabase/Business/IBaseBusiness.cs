@@ -19,5 +19,6 @@ namespace JBMDatabase.Business
         void Detach<TEntity>(TEntity entity) where TEntity : BaseEntity;
         void ClearTrack();
         IEnumerable<EntityEntry> TrackedItens();
+        Task<bool> ExistAsync<TEntity>(Expression<Func<TEntity, bool>> expression) where TEntity : BaseEntity;
     }
 }

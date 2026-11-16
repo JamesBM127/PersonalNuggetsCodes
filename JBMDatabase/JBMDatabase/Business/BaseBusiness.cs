@@ -1,4 +1,5 @@
 ﻿using JBMDatabase.UnitOfWork;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.ChangeTracking;
 using Microsoft.EntityFrameworkCore.Query;
 using System.Linq.Expressions;
@@ -82,6 +83,11 @@ namespace JBMDatabase.Business
         public IEnumerable<EntityEntry> TrackedItens()
         {
             return UoW.Track();
+        }
+
+        public async Task<bool> ExistAsync<TEntity>(Expression<Func<TEntity, bool>> expression) where TEntity : BaseEntity
+        {
+            return await UoW.ExistAsync<TEntity>(expression);
         }
     }
 }

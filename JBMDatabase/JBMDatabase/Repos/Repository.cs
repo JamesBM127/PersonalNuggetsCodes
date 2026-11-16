@@ -270,5 +270,10 @@ namespace JBMDatabase.Repos
         {
             return Context.Entry(entity).State;
         }
+
+        public async Task<bool> ExistAsync<TEntity>(Expression<Func<TEntity, bool>> expression)where TEntity : BaseEntity
+        {
+            return await Context.Set<TEntity>().AnyAsync(expression);
+        }
     }
 }

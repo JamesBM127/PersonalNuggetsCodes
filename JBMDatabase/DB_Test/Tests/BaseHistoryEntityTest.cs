@@ -97,5 +97,22 @@ namespace DB_Test.Tests
             Assert.That(entity2.HistoryType, Is.EqualTo(HistoryType.Delete));
             Assert.That(entity2.Active, Is.EqualTo(false));
         }
+
+        [Test]
+        public async Task Exists_BaseHistoryBusiness_Sucess()
+        {
+            IReadOnlyCollection<BaseEntityTest> entities = await Business.ListAsync<BaseEntityTest>();
+            BaseEntityTest? entity = entities.FirstOrDefault();
+
+            bool exists = await Business.ExistAsync<BaseEntityTest>(x => x.Id == entity.Id);
+            Assert.That(exists, Is.True);
+        }
+
+        [Test]
+        public async Task NotExists_BaseHistoryBusiness_Sucess()
+        {
+            bool exists = await Business.ExistAsync<BaseEntityTest>(x => x.Id == new Guid());
+            Assert.That(exists, Is.False);
+        }
     }
 }
