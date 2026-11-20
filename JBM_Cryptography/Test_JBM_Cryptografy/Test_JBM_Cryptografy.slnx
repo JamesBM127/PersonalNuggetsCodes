@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="../Cryptography/JBM_Cryptography.csproj" />
+  <Project Path="Test_JBM_Cryptografy/Test_JBM_Cryptografy.csproj" />
+</Solution>

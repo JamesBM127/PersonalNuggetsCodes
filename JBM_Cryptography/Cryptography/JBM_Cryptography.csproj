@@ -1,0 +1,16 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<Description>Hash de senhas (PBKDF2) e criptografia autenticada (AES-256-GCM) para .NET.</Description>
+		<GeneratePackageOnBuild>True</GeneratePackageOnBuild>
+		<Version>10.0.0</Version>
+	</PropertyGroup>
+
+	<ItemGroup>
+	  <PackageReference Include="JBMDatabase" Version="10.3.0" />
+	</ItemGroup>
+
+</Project>
