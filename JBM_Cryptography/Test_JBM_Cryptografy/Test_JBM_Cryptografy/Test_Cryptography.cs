@@ -15,7 +15,7 @@ namespace Test_JBM_Cryptografy
         [SetUp]
         public void Setup()
         {
-            GlobalTools.CreateUoW();
+            GlobalTools.CreateUoW(JBMDatabase.Enum.DatabaseOptions.SqlServer);
             Context = GlobalTools.Context;
             UoW = GlobalTools.GetUoW();
             Business = new(UoW);
@@ -31,15 +31,24 @@ namespace Test_JBM_Cryptografy
 
         #region Hash Creation  Sucess
         [Test]
-        public void HashCreate_Success()
+        public async Task HashCreate_Success()
         {
             string typedPassword = "PasSTesT182&@";
             PasswordHasher passwordHasher = new PasswordHasher();
             string storedHash = passwordHasher.HashPassword(typedPassword);
 
             PasswordVerificationResult passResult = passwordHasher.VerifyHashedPassword(typedPassword, storedHash);
+            CryptographyEntity cryptographyEntity = new CryptographyEntity()
+            {
+                UserId = Guid.NewGuid(),
+                PasswordHash = storedHash
+            };
+
+            var added = await Business.AddHistoryAsync<CryptographyEntity>(cryptographyEntity);
+            var saved = await Business.CommitAsync(added);
 
             Assert.That(passResult, Is.EqualTo(PasswordVerificationResult.Success));
+            Assert.That(saved, Is.True);
         }
 
         [TestCase(700_000)]

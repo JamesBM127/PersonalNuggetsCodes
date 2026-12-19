@@ -11,6 +11,8 @@ namespace JBM_Cryptography.Data
 
             modelBuilder.Entity<TEntity>(model =>
             {
+                model.ToTable("Cryptography");
+
                 model.Property(x => x.UserId)
                      .HasColumnOrder(1)
                      .IsRequired(true);
